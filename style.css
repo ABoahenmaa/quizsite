@@ -1,0 +1,173 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  user-select: none;
+}
+
+body {
+  background-image: url(wallp.jpg);
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.quiz-container {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  width: 400px;
+  max-width: 90%;
+  padding: 30px 40px;
+  z-index: 1;
+}
+
+.quiz-header h2 {
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+ul {
+  list-style: none;
+  margin-bottom: 25px;
+}
+
+li {
+  margin-bottom: 15px;
+  font-size: 1rem;
+  color: #555;
+  cursor: pointer;
+  position: relative;
+  padding-left: 35px;
+  transition: color 0.3s ease;
+}
+
+li:hover {
+  color: #007BFF;
+}
+
+input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+}
+
+label {
+  cursor: pointer;
+  display: block;
+  user-select: none;
+}
+
+/* Custom radio button */
+input[type="radio"] + label::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 20px;
+  width: 20px;
+  border: 2px solid #007BFF;
+  border-radius: 50%;
+  background: #fff;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+input[type="radio"]:checked + label::before {
+  background: #007BFF;
+  border-color: #007BFF;
+}
+
+input[type="radio"]:checked + label::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 8px;
+  width: 8px;
+  background: #fff;
+  border-radius: 50%;
+}
+
+/* Submit button */
+#submit {
+  background: #007BFF;
+  color: #fff;
+  border: none;
+  padding: 12px 25px;
+  font-size: 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.3s ease;
+}
+
+#submit:hover {
+  background: #0056b3;
+}
+
+#submit:active {
+  background: #004494;
+  transform: scale(0.98);
+}
+
+.bubbles img{
+    width: 50px;
+    animation: bubble 7s linear infinite;
+}
+.bubbles{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    position: absolute;
+    bottom: -70px;
+}
+@keyframes bubble{
+    0%{
+        transform: translateY(0);
+        opacity: 0;
+    }
+    50%{
+        opacity: 1;
+    }
+    70%{
+        opacity: 1;
+    }
+    100%{
+        transform: translateY(-90vh);
+        opacity: 0;
+    }
+}
+.bubbles img:nth-child(1){
+    animation-delay: 2s;
+    width: 25px;
+}
+.bubbles img:nth-child(2){
+    animation-delay: 2.5s;
+    width: 55px;
+}
+.bubbles img:nth-child(3){
+    animation-delay: 1s;
+    width: 65px;
+}
+.bubbles img:nth-child(4){
+    animation-delay: 4.5s;
+}
+.bubbles img:nth-child(5){
+    animation-delay: 3s;
+    width: 60px;
+}
+.bubbles img:nth-child(6){
+    width: 70px;
+    animation-delay: 5s;
+}
+.bubbles img:nth-child(7){
+    animation-delay: 7s;
+    width: 75px;
+}
